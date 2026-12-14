@@ -39,7 +39,7 @@ class toaster_monitor extends uvm_monitor;
       tx.err_led = vif.mon_cb.err_led;
       tx.beep = vif.mon_cb.beep;
       ap.write(tx);
-      `uvm_info(get_full_name(),"Monitored data",UVM_LOW)
+      // `uvm_info(get_full_name(),"Monitored data",UVM_LOW)
       //tx.print();
     end
   endtask

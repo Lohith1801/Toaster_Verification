@@ -206,7 +206,7 @@ class toaster_scoreboard extends uvm_scoreboard;
         exp_eject     = 1'b1;
         timeout       = 0;
       end
-      else if (timeout <= 1) begin
+      else if (timeout <= 0) begin
         toast_started = 1'b0;
         mode          = NONE;
         exp_eject     = 1'b1;
