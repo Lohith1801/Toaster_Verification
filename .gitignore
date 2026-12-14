@@ -1,0 +1,30 @@
+# Ignore everything inside sim/
+sim/
+
+# Common VCS / URG / waveform / log outputs (in case run outside sim/)
+csrc/
+simv*
+vsim*
+*.vdb
+ucli.key
+vc_hdrs.h
+urgReport/
+DVEfiles/
+verdiLog/
+novas*
+*.vcd
+*.fsdb
+*.vpd
+*.log
+
+# Vim swap / backup / undo files
+*.swp
+*.swo
+*.swn
+*.bak
+*~
+.*.un~
+
+# OS / IDE files
+.DS_Store
+Thumbs.db

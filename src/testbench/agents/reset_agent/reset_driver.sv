@@ -17,11 +17,10 @@ class reset_driver extends uvm_driver #(reset_seq_item);
   task run_phase(uvm_phase phase);
     reset_seq_item req;
     vif.rst_n <= 1'b1;
-
     forever begin
       seq_item_port.get_next_item(req);
+      @(vif.drv_cb);
       vif.rst_n <= req.rst_n;
-      repeat (req.cycles) @(posedge vif.clk);
       seq_item_port.item_done();
     end
   endtask

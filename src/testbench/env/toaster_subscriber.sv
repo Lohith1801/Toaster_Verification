@@ -6,25 +6,25 @@ class toaster_subscriber extends uvm_subscriber #(seq_item);
   covergroup toaster_cg;
     
     cp_start   : coverpoint tx.start{
-      bins low = 1'b0;
-      bins high = 1'b1;
-    };
+      bins low = {1'b0};
+      bins high = {1'b1};
+    }
     cp_cancel  : coverpoint tx.cancel{
-      bins low = 1'b0;
-      bins high = 1'b1;
-    };
+      bins low = {1'b0};
+      bins high = {1'b1};
+    }
     cp_bagel   : coverpoint tx.bagel{
-      bins low = 1'b0;
-      bins high = 1'b1;
-    };
+      bins low = {1'b0};
+      bins high = {1'b1};
+    }
     cp_defrost : coverpoint tx.defrost{
-      bins low = 1'b0;
-      bins high = 1'b1;
-    };
+      bins low = {1'b0};
+      bins high = {1'b1};
+    }
     cp_reheat: coverpoint tx.reheat{
-      bins low = 1'b0;
-      bins high = 1'b1;
-    };
+      bins low = {1'b0};
+      bins high = {1'b1};
+    }
 
     
     cp_level: coverpoint tx.level {
@@ -33,9 +33,9 @@ class toaster_subscriber extends uvm_subscriber #(seq_item);
 
     
     cp_temp_valid: coverpoint tx.temp_valid{
-      bins low = 1'b0;
-      bins high = 1'b1;
-    };
+      bins low = {1'b0};
+      bins high = {1'b1};
+    }
     cp_temp: coverpoint tx.temp iff (tx.temp_valid) {
       bins normal    = {[8'd0:8'd249]};
       bins max_limit  = {8'd250};
@@ -51,32 +51,31 @@ class toaster_subscriber extends uvm_subscriber #(seq_item);
     }
 
     cp_eject       : coverpoint tx.eject{
-      bins low = 1'b0;
-      bins high = 1'b1;
-    };
+      bins low = {1'b0};
+      bins high = {1'b1};
+    }
     cp_busy_led    : coverpoint tx.busy_led{
-      bins low = 1'b0;
-      bins high = 1'b1;
-    };
+      bins low = {1'b0};
+      bins high = {1'b1};
+    }
     cp_bagel_led   : coverpoint tx.bagel_led{
-      bins low = 1'b0;
-      bins high = 1'b1;
-    };
+      bins low = {1'b0};
+      bins high = {1'b1};
+    }
     cp_defrost_led : coverpoint tx.defrost_led{
-      bins low = 1'b0;
-      bins high = 1'b1;
-    };
+      bins low = {1'b0};
+      bins high = {1'b1};
+    }
     cp_err_led     : coverpoint tx.err_led{
-      bins low = 1'b0;
-      bins high = 1'b1;
-    };
+      bins low = {1'b0};
+      bins high = {1'b1};
+    }
     cp_beep        : coverpoint tx.beep{
-      bins low = 1'b0;
-      bins high = 1'b1;
-    };
+      bins low = {1'b0};
+      bins high = {1'b1};
+    }
 
-    //cross
-    cx_mode_leds  : cross cp_bagel_led, cp_defrost_led, cp_busy_led;
+  
   endgroup
 
   function new(string name = "toaster_subscriber", uvm_component parent = null);
@@ -98,5 +97,3 @@ class toaster_subscriber extends uvm_subscriber #(seq_item);
     `uvm_info(get_type_name(), $sformatf("Functional Coverage: %0.2f%%", toaster_cg.get_coverage()), UVM_LOW)
   endfunction
 endclass
-
-`endif

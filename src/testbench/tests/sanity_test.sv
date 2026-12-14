@@ -10,7 +10,7 @@ class base_test extends uvm_test;
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
     env = toaster_env::type_id::create("env", this);
-    `uvm_config_db#(int)::set(this,"*","test_id",0);
+    uvm_config_db#(int)::set(this,"*","test_id",0);
   endfunction
 
   function void end_of_elaboration_phase(uvm_phase phase);
@@ -20,26 +20,25 @@ class base_test extends uvm_test;
 endclass
 
 
-class begal_test extends base_test;
-  `uvm_component_utils(begal_test)
+class bagel_test extends base_test;
+  `uvm_component_utils(bagel_test)
 
-  toaster_env env;
-
-  start_bagel_seq s1;  
-  function new(string name = "begal_test", uvm_component parent = null);
+  virtual_sequence s1;
+  function new(string name = "bagel_test", uvm_component parent = null);
     super.new(name, parent);
   endfunction
 
   function void build_phase(uvm_phase phase);
+    base_sequence::type_id::set_type_override(start_bagel_seq::get_type());
+    base_reset_sequence::type_id::set_type_override(no_reset_sequence::get_type());
     super.build_phase(phase);
-    env = toaster_env::type_id::create("env", this);
     uvm_config_db#(int)::set(this, "*", "test_id", 1);
   endfunction
 
   task run_phase(uvm_phase phase);
+    s1 = virtual_sequence::type_id::create("s1");
     phase.raise_objection(this);
-    s1 = begal_test_sequence::type_id::create("s1");
-    s1.start(env.agt.seqr);
+    s1.start(env.vseqr);
     phase.drop_objection(this);
   endtask
 endclass

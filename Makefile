@@ -18,7 +18,7 @@ TB_DIR         := $(SRC_DIR)/testbench
 # ---- Config ---------------------------------------------------------
 # Default single test to run
 TEST           ?= base_test
-TEST_ID        ?=
+TEST_ID        ?= 
 SEED           ?=
 BASE_SEED      ?= 1000
 NUM_RUNS       ?= 1
@@ -58,9 +58,7 @@ INCDIRS        := +incdir+$(RTL_DIR) \
                   +incdir+$(TB_DIR)/tests
 
 # Source files (compilation order: design include -> tb include -> top)
-FILES          := $(RTL_DIR)/design_inc.sv \
-                  $(TB_DIR)/tb_inc.sv \
-                  $(TB_DIR)/tb_top.sv
+FILES          := $(TB_DIR)/tb_top.sv
 
 # Compile, License, and Coverage Flags
 SIMV           := vsim

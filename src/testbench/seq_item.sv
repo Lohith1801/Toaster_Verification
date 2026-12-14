@@ -23,6 +23,10 @@ class seq_item extends uvm_sequence_item;
     soft temp dist { [0:249] :/ 98, [250:255] := 2 };
   }
 
+  constraint level_range{
+    soft level dist{0:=2, [1:7]:/98};
+  }
+
   `uvm_object_utils_begin(seq_item)
     `uvm_field_int(start,           UVM_ALL_ON)
     `uvm_field_int(cancel,          UVM_ALL_ON)

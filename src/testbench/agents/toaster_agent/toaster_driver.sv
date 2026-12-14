@@ -44,10 +44,9 @@ class toaster_driver extends uvm_driver #(seq_item);
 
   task drive_tx_signals(seq_item tx);
     @(vif.drv_cb);
-    if (vif.rst_n === 1'b0) begin
-      drive_idle_values();
-    end
-    else begin
+    `uvm_info(get_full_name(),"Driving data",UVM_LOW)
+      //tx.print();
+    
       vif.drv_cb.start      <= tx.start;
       vif.drv_cb.cancel     <= tx.cancel;
       vif.drv_cb.bagel      <= tx.bagel;
@@ -56,6 +55,6 @@ class toaster_driver extends uvm_driver #(seq_item);
       vif.drv_cb.level      <= tx.level;
       vif.drv_cb.temp       <= tx.temp;
       vif.drv_cb.temp_valid <= tx.temp_valid;
-    end
+    
   endtask
 endclass

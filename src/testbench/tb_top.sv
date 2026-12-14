@@ -1,11 +1,6 @@
-`include "./globals/globals_pkg.sv"
-import global_pkg::*;
-`include "../design/design_inc.sv"
 `include "./tb_inc.sv"
 
 module tb_top;
-  
-  import tb_pkg::*;
 
   bit clk;
 
@@ -14,14 +9,16 @@ module tb_top;
     forever #5 clk = ~clk;
   end
 
+  //interface
   toaster_interface toaster_inf (.clk(clk));
 
-  toaster_ctrl dut #(.T_UNIT(`T_UNIT), .T_REHEAT(`T_REHEAT), .TEMP_LIMIT(`TEMP_LIMIT), .BEEP_LEN(`BEEP_LEN))
-  (.clk(vif.clk), .rst_n(vif.rst_n), .start(vif.start), .cancel(vif.cancel), 
-  .bagel(vif.bagel), .defrost(vif.defrost), .reheat(vif.reheat), .level(vif.level),
-  .temp(vif.temp), .temp_valid(vif.temp_valid),.heater_outer_en(vif.heater_outer_en), 
-  .heater_inner_en(vif.heater_inner_en), .eject(vif.eject), .busy_led(vif.busy_led), 
-  .bagel_led(vif.bagel_led), .defrost_led(vif.defrost_led), .err_led(vif.err_led), .beep(vif.beep));
+  //dut
+  toaster_ctrl #(.T_UNIT(`T_UNIT), .T_REHEAT(`T_REHEAT), .TEMP_LIMIT(`TEMP_LIMIT), .BEEP_LEN(`BEEP_LEN)) dut
+  (.clk(toaster_inf.clk), .rst_n(toaster_inf.rst_n), .start(toaster_inf.start), .cancel(toaster_inf.cancel), 
+  .bagel(toaster_inf.bagel), .defrost(toaster_inf.defrost), .reheat(toaster_inf.reheat), .level(toaster_inf.level),
+  .temp(toaster_inf.temp), .temp_valid(toaster_inf.temp_valid),.heater_outer_en(toaster_inf.heater_outer_en), 
+  .heater_inner_en(toaster_inf.heater_inner_en), .eject(toaster_inf.eject), .busy_led(toaster_inf.busy_led), 
+  .bagel_led(toaster_inf.bagel_led), .defrost_led(toaster_inf.defrost_led), .err_led(toaster_inf.err_led), .beep(toaster_inf.beep));
 
   initial begin
     uvm_config_db#(virtual toaster_interface)::set(null, "*", "vif", toaster_inf);

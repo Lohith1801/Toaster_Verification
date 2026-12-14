@@ -33,13 +33,14 @@ class toaster_monitor extends uvm_monitor;
       tx.heater_outer_en = vif.mon_cb.heater_outer_en;
       tx.heater_inner_en = vif.mon_cb.heater_inner_en;
       tx.eject = vif.mon_cb.eject;
-      tx.rst_n = vif.mon_cb.rst_n;
       tx.busy_led = vif.mon_cb.busy_led;
       tx.bagel_led = vif.mon_cb.bagel_led;
       tx.defrost_led = vif.mon_cb.defrost_led;
       tx.err_led = vif.mon_cb.err_led;
       tx.beep = vif.mon_cb.beep;
       ap.write(tx);
+      `uvm_info(get_full_name(),"Monitored data",UVM_LOW)
+      //tx.print();
     end
   endtask
 endclass

@@ -1,8 +1,9 @@
 class toaster_scoreboard extends uvm_scoreboard;
-import global_pkg::*;
   `uvm_component_utils(toaster_scoreboard)
+  `uvm_analysis_imp_decl(_r_mon_imp)
 
-  uvm_analysis_imp #(seq_item, toaster_scoreboard) imp;
+  uvm_analysis_imp #(seq_item, toaster_scoreboard) mon_imp;
+  uvm_analysis_imp_r_mon_imp #(reset_seq_item, toaster_scoreboard) r_mon_imp;
 
   mode_e mode;
   int    test_id;
@@ -32,23 +33,36 @@ import global_pkg::*;
 
   function new(string name = "toaster_scoreboard", uvm_component parent = null);
     super.new(name, parent);
-    imp = new("imp", this);
   endfunction
 
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
+    mon_imp = new("mon_imp", this);
+    r_mon_imp = new("r_mon_imp", this);
+
     if (!uvm_config_db#(int)::get(this, "", "test_id", test_id)) begin
-      `uvm_warning(get_full_name(), "Unable to get test_id from the test")
+      `uvm_warning(get_full_name(), "Unable to get test_id!")
     end
 
     reset2ideal();
   endfunction
 
+  function void write_r_mon_imp(reset_seq_item rtx);
+    if (rtx == null) begin
+      `uvm_error(get_full_name(), "Received null seq_item!")
+      return;
+    end
+    
+    if(rtx.rst_n == 0) begin
+      reset2ideal();
+      return;
+    end
+  endfunction
+
   function int unsigned calc_toast_cycles(bit [2:0] lvl_in);
-    int unsigned lvl_eff;
     int unsigned base_cyc;
-    lvl_eff  = (lvl_in == 3'd0) ? 32'd1 : int unsigned'(lvl_in);
-    base_cyc = lvl_eff * `T_UNIT;
+    
+    base_cyc = int'(lvl_in) * `T_UNIT;
 
     if (mode == REHEAT)
       return `T_REHEAT;
@@ -95,7 +109,7 @@ import global_pkg::*;
     bit          over_temp;
 
     if (tx == null) begin
-      `uvm_error(get_full_name(), "Received null seq_item in write()")
+      `uvm_error(get_full_name(), "Received null seq_item!")
       return;
     end
 
